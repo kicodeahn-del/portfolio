@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIDEO DESIGN PORTFOLIO — 안은기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0b0c;
+      --bg-elevated: #131316;
+      --text-primary: #f4f4f0;
+      --text-muted: #8e8e93;
+      --accent: #e5ff00;
+      --border-hairline: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-mono-code {
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Tactile Framer-like Spring Hover Card */
+    .work-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (hover: hover) {
+      .work-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(229, 255, 0, 0.45);
+        box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), 0 0 32px -12px rgba(229, 255, 0, 0.14);
+      }
+
+      .work-card:hover .hover-lottie-badge {
+        background-color: var(--accent);
+        color: #0b0b0c;
+        border-color: var(--accent);
+      }
+
+      .work-card:hover .hover-lottie-icon {
+        transform: rotate(90deg) scale(1.15);
+      }
+
+      .work-card:hover .poster-zoom {
+        transform: scale(1.04);
+      }
+    }
+
+    .hover-lottie-badge {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hover-lottie-icon {
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .poster-zoom {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Kinetic Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Pulse indicator */
+    @keyframes recBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .rec-dot {
+      animation: recBlink 1.8s ease-in-out infinite;
+    }
+
+    /* Interactive Tool App Dock (Hover/Tap Scale + Label Reveal) */
+    .tool-app-item {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tool-app-icon {
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.38s ease,
+                  border-color 0.35s ease;
+    }
+    .tool-app-label {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tool-app-item:hover .tool-app-icon,
+    .tool-app-item:focus-visible .tool-app-icon,
+    .tool-app-item:active .tool-app-icon {
+      transform: scale(1.2) translateY(-4px);
+      border-color: rgba(229, 255, 0, 0.7);
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.8), 0 0 18px -4px rgba(229, 255, 0, 0.25);
+    }
+    .tool-app-item:hover .tool-app-label,
+    .tool-app-item:focus-visible .tool-app-label,
+    .tool-app-item:active .tool-app-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2c30;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e5ff00;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E5FF00] selection:text-[#0B0B0C]">
+  <!-- Subtle Cinema Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#0B0B0C]/75 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-[#E5FF00] rec-dot"></span>
+        <span class="font-mono-code text-xs tracking-[0.2em] uppercase text-white/90 group-hover:text-[#E5FF00] transition-colors">
+          EUNKI AHN
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs font-mono-code tracking-wider uppercase text-white/65">
+        <a href="#works" class="hover:text-[#E5FF00] transition-colors py-2">Works</a>
+        <a href="#archive" class="hover:text-[#E5FF00] transition-colors py-2">Archive</a>
+        <button id="openStudioBtn" type="button" class="px-3 py-1.5 rounded-full border border-white/15 bg-white/5 hover:border-[#E5FF00] hover:text-[#E5FF00] transition-all text-[11px]">
+          + Add Work
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main id="top" class="pt-14">
+    <section class="relative min-h-[90vh] sm:min-h-[92vh] flex flex-col justify-between max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+      <!-- Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code uppercase tracking-[0.18em] text-white/50 border-b border-white/10 pb-4">
+        <span>SELECTED VISUAL ARCHIVE</span>
+        <span class="flex items-center gap-2">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-white/40"></span>
+          24FPS / 60FPS · 4K UHD
+        </span>
+      </div>
+
+      <!-- Centerpiece: Interactive Kinetic Aperture + Title -->
+      <div class="my-auto py-10 sm:py-14 flex flex-col items-start">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/[0.03] mb-6">
+          <span class="text-[11px] font-mono-code tracking-[0.22em] text-[#E5FF00] uppercase">DIRECTOR / VIDEO DESIGNER</span>
+        </div>
+
+        <!-- Title + Kinetic Lens Side-by-Side Row -->
+        <div class="w-full flex flex-row items-center justify-between gap-4 sm:gap-8 lg:gap-12">
+          <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[-0.035em] leading-[0.98] text-[#F4F4F0] uppercase">
+            VIDEO<br />
+            DESIGN<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#F4F4F0] via-[#F4F4F0] to-white/45">
+              PORTFOLIO
+            </span>
+          </h1>
+
+          <!-- Interactive Framer/Lottie-Style Kinetic Lens Widget (Right of Title) -->
+          <div id="kineticStage"
+               class="relative shrink-0 w-36 h-36 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121215] flex items-center justify-center cursor-pointer select-none overflow-hidden group shadow-2xl"
+               title="마우스를 올리거나 터치하여 인터랙티브 모션 확인">
+            <!-- Subtle Grid Background -->
+            <div class="absolute inset-0 opacity-20"
+                 style="background-image: radial-gradient(rgba(255,255,255,0.28) 1px, transparent 1px); background-size: 16px 16px;">
+            </div>
+
+            <!-- Interactive Canvas for Smooth Spring Aperture & Kinetic Ring -->
+            <canvas id="kineticCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Corner Viewfinder Marks -->
+            <span class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 text-[8px] sm:text-[10px] font-mono-code text-white/40">REC ●</span>
+            <span class="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 text-[8px] sm:text-[10px] font-mono-code text-[#E5FF00] opacity-80 group-hover:opacity-100 transition-opacity">HOVER / TAP</span>
+            <span class="absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 text-[8px] sm:text-[10px] font-mono-code text-white/40">ISO 800</span>
+            <span class="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 text-[8px] sm:text-[10px] font-mono-code text-white/40" id="apertureReadout">f/1.4</span>
+          </div>
+        </div>
+
+        <!-- Small Creator Name as Requested -->
+        <div class="mt-6 sm:mt-8 flex flex-col items-start gap-1.5">
+          <div class="flex items-center gap-3">
+            <span class="h-[1px] w-8 bg-[#E5FF00]"></span>
+            <p class="text-sm sm:text-base font-normal tracking-[0.25em] text-white/80">
+              안은기
+            </p>
+            <span class="text-xs font-mono-code text-white/35 tracking-widest uppercase">
+              / AHN EUN KI
+            </span>
+          </div>
+          <p class="pl-11 font-mono-code text-[11px] sm:text-xs tracking-[0.2em] text-white/45 lowercase">
+            chung-ang university
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Cue -->
+      <div class="flex items-center justify-between border-t border-white/10 pt-4">
+        <a href="#works" class="inline-flex items-center gap-3 text-xs font-mono-code tracking-[0.2em] uppercase text-white/70 hover:text-[#E5FF00] transition-colors py-2">
+          <span>SCROLL TO EXPLORE</span>
+          <svg class="w-4 h-4 animate-bounce text-[#E5FF00]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+        <span class="text-[11px] font-mono-code text-white/40">02 FEATURED WORKS</span>
+      </div>
+    </section>
+
+    <!-- KINETIC TICKER DIVIDER -->
+    <div class="border-y border-white/10 bg-white/[0.015] py-3 overflow-hidden select-none">
+      <div class="animate-marquee font-mono-code text-xs tracking-[0.25em] uppercase text-white/45">
+        <span class="mx-6">VIDEO DESIGN PORTFOLIO</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">안은기</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">FILM</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">ART FILM</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">DIRECTION &amp; EDITING</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">VIDEO DESIGN PORTFOLIO</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">안은기</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">FILM</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">ART FILM</span>
+        <span class="text-[#E5FF00]">✦</span>
+        <span class="mx-6">DIRECTION &amp; EDITING</span>
+        <span class="text-[#E5FF00]">✦</span>
+      </div>
+    </div>
+
+    <!-- TOOLS & SOFTWARE DOCK (BETWEEN HERO & FEATURED WORKS) -->
+    <section aria-label="Tools & Software" class="max-w-5xl mx-auto px-5 sm:px-8 pt-14 sm:pt-18 pb-4 reveal-up">
+      <div class="rounded-3xl border border-white/10 bg-white/[0.02] px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <span class="font-mono-code text-[10px] tracking-[0.24em] text-[#E5FF00] uppercase">TOOLS &amp; WORKFLOW</span>
+          <p class="text-sm sm:text-base font-medium text-white/80 mt-1">Editing · Design · Creative Coding</p>
+        </div>
+
+        <!-- Interactive Software & Tools App Dock -->
+        <div class="flex flex-wrap items-center gap-3.5 sm:gap-5" aria-label="Production Tools">
+          <!-- Adobe Illustrator -->
+          <div tabindex="0" class="tool-app-item relative flex flex-col items-center cursor-pointer select-none outline-none pb-5">
+            <div class="tool-app-icon w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-[#330000] border border-[#FF9A00]/45 flex items-center justify-center shadow-lg">
+              <span class="font-sans font-extrabold text-lg tracking-tight text-[#FF9A00]">Ai</span>
+            </div>
+            <span class="tool-app-label absolute bottom-0 whitespace-nowrap font-mono-code text-[10px] tracking-wider text-[#F4F4F0]">Illustrator</span>
+          </div>
+
+          <!-- Adobe Photoshop -->
+          <div tabindex="0" class="tool-app-item relative flex flex-col items-center cursor-pointer select-none outline-none pb-5">
+            <div class="tool-app-icon w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-[#001E36] border border-[#31A8FF]/45 flex items-center justify-center shadow-lg">
+              <span class="font-sans font-extrabold text-lg tracking-tight text-[#31A8FF]">Ps</span>
+            </div>
+            <span class="tool-app-label absolute bottom-0 whitespace-nowrap font-mono-code text-[10px] tracking-wider text-[#F4F4F0]">Photoshop</span>
+          </div>
+
+          <!-- Adobe Premiere Pro -->
+          <div tabindex="0" class="tool-app-item relative flex flex-col items-center cursor-pointer select-none outline-none pb-5">
+            <div class="tool-app-icon w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-[#00005B] border border-[#9999FF]/45 flex items-center justify-center shadow-lg">
+              <span class="font-sans font-extrabold text-lg tracking-tight text-[#9999FF]">Pr</span>
+            </div>
+            <span class="tool-app-label absolute bottom-0 whitespace-nowrap font-mono-code text-[10px] tracking-wider text-[#F4F4F0]">Premiere Pro</span>
+          </div>
+
+          <!-- Final Cut Pro -->
+          <div tabindex="0" class="tool-app-item relative flex flex-col items-center cursor-pointer select-none outline-none pb-5">
+            <div class="tool-app-icon w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-br from-[#2B2B33] to-[#141418] border border-white/25 flex items-center justify-center shadow-lg overflow-hidden">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="6" width="24" height="5" rx="1.5" fill="url(#fcpRainbow)" />
+                <rect x="4" y="12" width="24" height="14" rx="2" fill="#1E1E24" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+                <path d="M8 6L11 11M14 6L17 11M20 6L23 11" stroke="#141418" stroke-width="1.6" />
+                <polygon points="14,16 20,19 14,22" fill="#F4F4F0" />
+                <defs>
+                  <linearGradient id="fcpRainbow" x1="4" y1="8.5" x2="28" y2="8.5" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF3B30" />
+                    <stop offset="35%" stop-color="#FFCC00" />
+                    <stop offset="70%" stop-color="#34C759" />
+                    <stop offset="100%" stop-color="#007AFF" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="tool-app-label absolute bottom-0 whitespace-nowrap font-mono-code text-[10px] tracking-wider text-[#F4F4F0]">Final Cut Pro</span>
+          </div>
+
+          <!-- Python -->
+          <div tabindex="0" class="tool-app-item relative flex flex-col items-center cursor-pointer select-none outline-none pb-5">
+            <div class="tool-app-icon w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-[#161B26] border border-[#3776AB]/45 flex items-center justify-center shadow-lg">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                <path d="M15.8 4C11.2 4 11.5 6 11.5 6V8.2H16V9H9.5C9.5 9 6.5 8.7 6.5 13.3C6.5 17.9 9.1 17.7 9.1 17.7H10.7V15.5C10.7 15.5 10.6 12.9 13.3 12.9H17.7C17.7 12.9 20.1 12.9 20.1 10.6V6.6C20.1 6.6 20.5 4 15.8 4ZM13.4 5.5C13.9 5.5 14.3 5.9 14.3 6.4C14.3 6.9 13.9 7.3 13.4 7.3C12.9 7.3 12.5 6.9 12.5 6.4C12.5 5.9 12.9 5.5 13.4 5.5Z" fill="#3776AB" />
+                <path d="M16.2 28C20.8 28 20.5 26 20.5 26V23.8H16V23H22.5C22.5 23 25.5 23.3 25.5 18.7C25.5 14.1 22.9 14.3 22.9 14.3H21.3V16.5C21.3 16.5 21.4 19.1 18.7 19.1H14.3C14.3 19.1 11.9 19.1 11.9 21.4V25.4C11.9 25.4 11.5 28 16.2 28ZM18.6 26.5C18.1 26.5 17.7 26.1 17.7 25.6C17.7 25.1 18.1 24.7 18.6 24.7C19.1 24.7 19.5 25.1 19.5 25.6C19.5 26.1 19.1 26.5 18.6 26.5Z" fill="#FFD43B" />
+              </svg>
+            </div>
+            <span class="tool-app-label absolute bottom-0 whitespace-nowrap font-mono-code text-[10px] tracking-wider text-[#F4F4F0]">Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERTICAL SCROLL PORTFOLIO WORKS -->
+    <section id="works" class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-20 sm:pb-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16 reveal-up">
+        <div>
+          <p class="font-mono-code text-xs tracking-[0.22em] text-[#E5FF00] uppercase mb-2">01 / SELECTED FILMS</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#F4F4F0]">Featured Video Works</h2>
+        </div>
+
+        <!-- Personal Camera Gear Badge -->
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-white/15 bg-white/[0.03] self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-[#E5FF00]"></span>
+          <div class="flex flex-col">
+            <span class="font-mono-code text-[9px] tracking-[0.22em] uppercase text-white/45">PERSONAL GEAR · CAMERA</span>
+            <span class="font-mono-code text-xs sm:text-sm font-bold tracking-wider text-[#F4F4F0]">SONY A7C II <span class="text-white/50 font-normal">(A7c2)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Stack of Video Works -->
+      <div id="worksContainer" class="flex flex-col gap-12 sm:gap-16">
+
+        <!-- PROJECT 01: FILM -->
+        <article class="work-card rounded-3xl p-5 sm:p-8 reveal-up" data-video-id="tTr4dKpjSFA">
+          <!-- Top Meta Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="hover-lottie-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs font-mono-code font-bold tracking-[0.18em] uppercase text-[#F4F4F0]">
+                <svg class="hover-lottie-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line x1="12" y1="3" x2="12" y2="6" />
+                  <line x1="12" y1="18" x2="12" y2="21" />
+                </svg>
+                FILM
+              </span>
+              <span class="font-mono-code text-xs text-white/40">NO. 01</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button"
+                      onclick="openTheater('tTr4dKpjSFA', 'FILM', 'Alice’s Adventures In Wonder Campus')"
+                      class="px-3.5 py-1.5 rounded-full border border-white/15 hover:border-[#E5FF00] text-[11px] font-mono-code uppercase tracking-wider text-white/75 hover:text-[#E5FF00] transition-colors">
+                Theater View ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive 16:9 Video Player Container -->
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 group">
+            <!-- Poster Preview Overlay (Click to Load & Autoplay Smoothly) -->
+            <div class="video-poster absolute inset-0 z-10 cursor-pointer flex items-center justify-center bg-black"
+                 onclick="activateInlineVideo(this, 'tTr4dKpjSFA')">
+              <img src="https://i.ytimg.com/vi/tTr4dKpjSFA/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tTr4dKpjSFA/hqdefault.jpg';"
+                   alt="Alice's Adventures In Wonder Campus Thumbnail"
+                   class="poster-zoom w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+
+              <!-- Tactile Play Button -->
+              <div class="relative z-20 flex flex-col items-center gap-3">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F4F4F0]/95 text-[#0B0B0C] flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#E5FF00] transition-all duration-300">
+                  <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 font-mono-code text-[11px] tracking-[0.18em] uppercase text-white">
+                  PLAY FILM · 09:19
+                </span>
+              </div>
+            </div>
+            <!-- Iframe Mount Point -->
+            <div class="iframe-slot w-full h-full"></div>
+          </div>
+
+          <!-- Bottom Project Info -->
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F4F4F0]">
+                Alice's Adventures In Wonder Campus
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-white/55">
+                Category: <span class="text-white/90 font-medium">film</span> · Directed &amp; Edited by 안은기
+              </p>
+            </div>
+            <a href="https://youtu.be/tTr4dKpjSFA" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono-code text-white/50 hover:text-[#E5FF00] transition-colors">
+              <span>YouTube 원본 링크</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 02: ART FILM -->
+        <article class="work-card rounded-3xl p-5 sm:p-8 reveal-up" data-video-id="Bk4bs0rRBbQ">
+          <!-- Top Meta Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="hover-lottie-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs font-mono-code font-bold tracking-[0.18em] uppercase text-[#F4F4F0]">
+                <svg class="hover-lottie-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="12 2 19 21 12 17 5 21 12 2" />
+                </svg>
+                ART FILM
+              </span>
+              <span class="font-mono-code text-xs text-white/40">NO. 02</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button"
+                      onclick="openTheater('Bk4bs0rRBbQ', 'ART FILM', 'DIE VERWANDLUNG (변신)')"
+                      class="px-3.5 py-1.5 rounded-full border border-white/15 hover:border-[#E5FF00] text-[11px] font-mono-code uppercase tracking-wider text-white/75 hover:text-[#E5FF00] transition-colors">
+                Theater View ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive 16:9 Video Player Container -->
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 group">
+            <!-- Poster Preview Overlay -->
+            <div class="video-poster absolute inset-0 z-10 cursor-pointer flex items-center justify-center bg-black"
+                 onclick="activateInlineVideo(this, 'Bk4bs0rRBbQ')">
+              <img src="https://i.ytimg.com/vi/Bk4bs0rRBbQ/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Bk4bs0rRBbQ/hqdefault.jpg';"
+                   alt="DIE VERWANDLUNG Art Film Thumbnail"
+                   class="poster-zoom w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+
+              <!-- Tactile Play Button -->
+              <div class="relative z-20 flex flex-col items-center gap-3">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F4F4F0]/95 text-[#0B0B0C] flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#E5FF00] transition-all duration-300">
+                  <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 font-mono-code text-[11px] tracking-[0.18em] uppercase text-white">
+                  PLAY ART FILM · 4K 60FPS
+                </span>
+              </div>
+            </div>
+            <!-- Iframe Mount Point -->
+            <div class="iframe-slot w-full h-full"></div>
+          </div>
+
+          <!-- Bottom Project Info -->
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F4F4F0]">
+                DIE VERWANDLUNG (변신)
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-white/55">
+                Category: <span class="text-white/90 font-medium">art film</span> · Franz Kafka Adaptation · 안은기
+              </p>
+            </div>
+            <a href="https://youtu.be/Bk4bs0rRBbQ" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono-code text-white/50 hover:text-[#E5FF00] transition-colors">
+              <span>YouTube 원본 링크</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- POSTER & LOGO ARCHIVE SECTION (READY FOR EXPANSION) -->
+    <section id="archive" class="max-w-5xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32 reveal-up">
+      <div class="border-t border-white/10 pt-16 sm:pt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono-code text-xs tracking-[0.22em] text-[#E5FF00] uppercase mb-2">02 / GRAPHIC &amp; IDENTITY</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F4F0]">Posters &amp; Graphic Works</h2>
+          </div>
+          <button type="button" onclick="document.getElementById('openStudioBtn').click()"
+                  class="self-start sm:self-auto px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:border-[#E5FF00] hover:text-[#E5FF00] text-xs font-mono-code transition-colors">
+            + 새 영상 / 포스터 추가 미리보기
+          </button>
+        </div>
+
+        <div id="graphicGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          <!-- Embedded Poster 01: Bauhaus Poster.png -->
+          <article onclick="openPosterLightbox('Bauhaus Poster.png', 'POSTER 01', 'BAUHAUS — 1919 Walter Gropius')"
+                   class="work-card cursor-pointer rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative w-full bg-[#09090B] overflow-hidden border-b border-white/10">
+              <img src="Bauhaus Poster.png"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x848/131316/E5FF00?text=BAUHAUS+POSTER';"
+                   alt="Bauhaus Poster"
+                   class="poster-zoom w-full h-auto block object-contain" />
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[10px] tracking-widest uppercase text-white/85 group-hover:border-[#E5FF00] group-hover:text-[#E5FF00] transition-colors">
+                ZOOM ↗
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#E5FF00]">POSTER 01 · GRAPHIC</span>
+                <h3 class="text-base font-bold text-[#F4F4F0] mt-1">BAUHAUS Poster</h3>
+                <p class="text-xs text-white/50 mt-0.5">Editorial &amp; Architecture Montage · 안은기</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Embedded Poster 02: 3주차 과제.png -->
+          <article onclick="openPosterLightbox('3주차 과제.png', 'POSTER 02', 'Visual Collage & Typography Series')"
+                   class="work-card cursor-pointer rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative w-full bg-[#09090B] overflow-hidden border-b border-white/10">
+              <img src="3주차 과제.png"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x848/131316/E5FF00?text=VISUAL+COLLAGE+POSTER';"
+                   alt="3주차 과제 포스터 시리즈"
+                   class="poster-zoom w-full h-auto block object-contain" />
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[10px] tracking-widest uppercase text-white/85 group-hover:border-[#E5FF00] group-hover:text-[#E5FF00] transition-colors">
+                ZOOM ↗
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#E5FF00]">POSTER 02 · EDITORIAL</span>
+                <h3 class="text-base font-bold text-[#F4F4F0] mt-1">Visual Collage &amp; Typography</h3>
+                <p class="text-xs text-white/50 mt-0.5">Graphic Design Series · 안은기</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Embedded Work 03: 응예공 4주차 과제.png (Color Grading) -->
+          <article onclick="openPosterLightbox('응예공 4주차 과제.png', 'COLOR GRADING', 'Color Grading & Tone Study')"
+                   class="work-card cursor-pointer rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative w-full bg-[#09090B] overflow-hidden border-b border-white/10">
+              <img src="응예공 4주차 과제.png"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x848/131316/E5FF00?text=COLOR+GRADING';"
+                   alt="응예공 4주차 과제 Color Grading"
+                   class="poster-zoom w-full h-auto block object-contain" />
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[10px] tracking-widest uppercase text-white/85 group-hover:border-[#E5FF00] group-hover:text-[#E5FF00] transition-colors">
+                ZOOM ↗
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#E5FF00]">COLOR GRADING</span>
+                <h3 class="text-base font-bold text-[#F4F4F0] mt-1">Color Grading &amp; Tone Study</h3>
+                <p class="text-xs text-white/50 mt-0.5">Look Development &amp; Color Correction · 안은기</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Embedded Work 04: 06스키.png (poster) -->
+          <article onclick="openPosterLightbox('06스키.png', 'poster', 'APPLIED ART & TECH — Ski Poster')"
+                   class="work-card cursor-pointer rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative w-full bg-[#09090B] overflow-hidden border-b border-white/10">
+              <img src="06스키.png"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x1066/131316/E5FF00?text=poster';"
+                   alt="06스키 Poster"
+                   class="poster-zoom w-full h-auto block object-contain" />
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[10px] tracking-widest uppercase text-white/85 group-hover:border-[#E5FF00] group-hover:text-[#E5FF00] transition-colors">
+                ZOOM ↗
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono-code text-[10px] lowercase tracking-[0.2em] text-[#E5FF00]">poster</span>
+                <h3 class="text-base font-bold text-[#F4F4F0] mt-1">APPLIED ART &amp; TECH</h3>
+                <p class="text-xs text-white/50 mt-0.5">poster · 안은기</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Embedded Work 05: 맥북 목업.png (Product Mockup) -->
+          <article onclick="openPosterLightbox('맥북 목업.png', 'PRODUCT MOCKUP', 'MacBook Display & Product Mockup')"
+                   class="work-card cursor-pointer rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative w-full bg-[#09090B] overflow-hidden border-b border-white/10">
+              <img src="맥북 목업.png"
+                   onerror="this.onerror=null;this.src='https://placehold.co/800x600/131316/E5FF00?text=PRODUCT+MOCKUP';"
+                   alt="맥북 목업 Product Mockup"
+                   class="poster-zoom w-full h-auto block object-contain" />
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[10px] tracking-widest uppercase text-white/85 group-hover:border-[#E5FF00] group-hover:text-[#E5FF00] transition-colors">
+                ZOOM ↗
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#E5FF00]">PRODUCT MOCKUP</span>
+                <h3 class="text-base font-bold text-[#F4F4F0] mt-1">MacBook Display &amp; Product Mockup</h3>
+                <p class="text-xs text-white/50 mt-0.5">Hardware Presentation &amp; Visual Composite · 안은기</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Add More Assets Slot -->
+          <div onclick="document.getElementById('openStudioBtn').click()"
+               class="cursor-pointer rounded-2xl border border-dashed border-white/15 bg-[#131316]/60 p-6 flex flex-col justify-between min-h-[260px] hover:border-[#E5FF00] group transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[11px] uppercase tracking-widest text-[#E5FF00]">LIVE BUILDER</span>
+              <span class="text-sm text-white/50 group-hover:text-[#E5FF00] transition-colors">+</span>
+            </div>
+            <div class="my-6">
+              <p class="text-sm font-semibold text-white group-hover:text-[#E5FF00] transition-colors">새 포스터 / 로고 / 영상 추가</p>
+              <p class="text-xs text-white/50 mt-1.5 leading-relaxed">클릭하여 유튜브 링크나 이미지 URL을 입력하면 포트폴리오에 즉시 반영됩니다.</p>
+            </div>
+            <span class="font-mono-code text-[11px] text-white/50 group-hover:text-[#E5FF00]">OPEN STUDIO →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#080809]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="text-sm font-bold tracking-[0.14em] uppercase text-[#F4F4F0]">VIDEO DESIGN PORTFOLIO</p>
+        <p class="mt-1 text-xs tracking-[0.22em] text-white/50">안은기 · EUNKI AHN</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-mono-code text-white/45">
+        <a href="#top" class="hover:text-[#E5FF00] transition-colors">BACK TO TOP ↑</a>
+        <span>·</span>
+        <span>© 2026 안은기. ALL RIGHTS RESERVED.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- THEATER LIGHTBOX MODAL -->
+  <div id="theaterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-lg p-4 sm:p-8">
+    <div class="w-full max-w-5xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="theaterBadge" class="px-3 py-1 rounded-full bg-[#E5FF00] text-[#0B0B0C] font-mono-code text-xs font-bold tracking-widest uppercase">FILM</span>
+          <h4 id="theaterTitle" class="text-sm sm:text-lg font-semibold text-white truncate">Title</h4>
+        </div>
+        <button type="button" onclick="closeTheater()"
+                class="px-4 py-1.5 rounded-full border border-white/20 hover:border-[#E5FF00] text-xs font-mono-code text-white hover:text-[#E5FF00] transition-colors">
+          CLOSE ✕
+        </button>
+      </div>
+      <div id="theaterFrameWrap" class="w-full aspect-video rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl"></div>
+    </div>
+  </div>
+
+  <!-- POSTER FULL-SIZE LIGHTBOX MODAL -->
+  <div id="posterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-lg p-4 sm:p-8">
+    <div class="w-full max-w-3xl flex flex-col gap-4 max-h-[92vh]">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="posterModalBadge" class="px-3 py-1 rounded-full bg-[#E5FF00] text-[#0B0B0C] font-mono-code text-xs font-bold tracking-widest uppercase shrink-0">POSTER</span>
+          <h4 id="posterModalTitle" class="text-sm sm:text-lg font-semibold text-white truncate">Poster Title</h4>
+        </div>
+        <button type="button" onclick="closePosterLightbox()"
+                class="px-4 py-1.5 rounded-full border border-white/20 hover:border-[#E5FF00] text-xs font-mono-code text-white hover:text-[#E5FF00] transition-colors shrink-0">
+          CLOSE ✕
+        </button>
+      </div>
+      <div class="w-full overflow-auto rounded-2xl border border-white/15 bg-[#09090B] flex items-center justify-center p-2 sm:p-4">
+        <img id="posterModalImg" src="" alt="Full Size Poster" class="max-h-[76vh] w-auto h-auto object-contain rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDIO MODAL (ADD YOUTUBE VIDEO OR POSTER/LOGO ASSET) -->
+  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-[#131316] p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <span class="font-mono-code text-[10px] tracking-[0.22em] text-[#E5FF00] uppercase">PORTFOLIO STUDIO</span>
+          <h4 class="text-lg font-bold text-[#F4F4F0] mt-0.5">새 작업물 추가 미리보기</h4>
+        </div>
+        <button type="button" id="closeStudioBtn"
+                class="w-8 h-8 rounded-full border border-white/15 hover:border-[#E5FF00] text-xs font-mono-code text-white/70 hover:text-[#E5FF00] flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="addWorkForm" class="flex flex-col gap-4">
+        <div>
+          <label for="inputCategory" class="block font-mono-code text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Category / Tag</label>
+          <input id="inputCategory" type="text" required placeholder="예: film, art film, poster, logo"
+                 class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#E5FF00]" />
+        </div>
+
+        <div>
+          <label for="inputTitle" class="block font-mono-code text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Title</label>
+          <input id="inputTitle" type="text" required placeholder="작품 제목 입력"
+                 class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#E5FF00]" />
+        </div>
+
+        <div>
+          <label for="inputUrl" class="block font-mono-code text-[11px] uppercase tracking-wider text-white/60 mb-1.5">YouTube URL 또는 이미지 경로</label>
+          <input id="inputUrl" type="text" required placeholder="https://youtu.be/... 또는 이미지 URL"
+                 class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#E5FF00]" />
+        </div>
+
+        <button type="submit"
+                class="mt-2 w-full py-3 rounded-xl bg-[#E5FF00] text-[#0B0B0C] font-mono-code text-xs font-bold tracking-[0.18em] uppercase hover:brightness-95 transition-all">
+          ADD TO PORTFOLIO +
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1. Extract YouTube Video ID cleanly from any YouTube URL format
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    // 2. Inline YouTube Player Activation on Click/Tap
+    function activateInlineVideo(posterEl, videoId) {
+      const container = posterEl.parentElement;
+      const slot = container.querySelector('.iframe-slot');
+      if (!slot) return;
+
+      slot.innerHTML = `
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      `;
+      posterEl.style.opacity = '0';
+      posterEl.style.pointerEvents = 'none';
+      setTimeout(() => posterEl.remove(), 300);
+    }
+
+    // 3. Theater Lightbox Modal
+    const theaterModal = document.getElementById('theaterModal');
+    const theaterFrameWrap = document.getElementById('theaterFrameWrap');
+    const theaterTitle = document.getElementById('theaterTitle');
+    const theaterBadge = document.getElementById('theaterBadge');
+
+    function openTheater(videoId, category, title) {
+      theaterBadge.textContent = category;
+      theaterTitle.textContent = title;
+      theaterFrameWrap.innerHTML = `
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+          title="${title}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      `;
+      theaterModal.classList.remove('hidden');
+      theaterModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTheater() {
+      theaterModal.classList.add('hidden');
+      theaterModal.classList.remove('flex');
+      theaterFrameWrap.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    theaterModal.addEventListener('click', (e) => {
+      if (e.target === theaterModal) closeTheater();
+    });
+
+    // 3-B. Poster Full-Size Lightbox Modal
+    const posterModal = document.getElementById('posterModal');
+    const posterModalImg = document.getElementById('posterModalImg');
+    const posterModalBadge = document.getElementById('posterModalBadge');
+    const posterModalTitle = document.getElementById('posterModalTitle');
+
+    function openPosterLightbox(src, badge, title) {
+      posterModalBadge.textContent = badge;
+      posterModalTitle.textContent = title;
+      posterModalImg.src = src;
+      posterModal.classList.remove('hidden');
+      posterModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePosterLightbox() {
+      posterModal.classList.add('hidden');
+      posterModal.classList.remove('flex');
+      posterModalImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    posterModal.addEventListener('click', (e) => {
+      if (e.target === posterModal) closePosterLightbox();
+    });
+
+    // 4. Studio Modal Open / Close & Form Reference
+    const studioModal = document.getElementById('studioModal');
+    const openStudioBtn = document.getElementById('openStudioBtn');
+    const closeStudioBtn = document.getElementById('closeStudioBtn');
+    const addWorkForm = document.getElementById('addWorkForm');
+
+    function openStudioModal() {
+      studioModal.classList.remove('hidden');
+      studioModal.classList.add('flex');
+    }
+
+    function closeStudioModal() {
+      studioModal.classList.add('hidden');
+      studioModal.classList.remove('flex');
+    }
+
+    if (openStudioBtn) openStudioBtn.addEventListener('click', openStudioModal);
+    if (closeStudioBtn) closeStudioBtn.addEventListener('click', closeStudioModal);
+
+    studioModal.addEventListener('click', (e) => {
+      if (e.target === studioModal) closeStudioModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTheater();
+        closePosterLightbox();
+        closeStudioModal();
+      }
+    });
+
+    addWorkForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const category = document.getElementById('inputCategory').value.trim();
+      const title = document.getElementById('inputTitle').value.trim();
+      const url = document.getElementById('inputUrl').value.trim();
+      const ytId = extractYouTubeId(url);
+
+      if (ytId) {
+        const worksContainer = document.getElementById('worksContainer');
+        const index = worksContainer.children.length + 1;
+        const numStr = index < 10 ? `0${index}` : `${index}`;
+
+        const article = document.createElement('article');
+        article.className = 'work-card rounded-3xl p-5 sm:p-8 reveal-up is-visible';
+        article.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="hover-lottie-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs font-mono-code font-bold tracking-[0.18em] uppercase text-[#F4F4F0]">
+                <svg class="hover-lottie-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                ${category}
+              </span>
+              <span class="font-mono-code text-xs text-white/40">NO. ${numStr}</span>
+            </div>
+            <button type="button"
+                    onclick="openTheater('${ytId}', '${category.replace(/'/g, "\\'")}', '${title.replace(/'/g, "\\'")}')"
+                    class="px-3.5 py-1.5 rounded-full border border-white/15 hover:border-[#E5FF00] text-[11px] font-mono-code uppercase tracking-wider text-white/75 hover:text-[#E5FF00] transition-colors">
+              Theater View ↗
+            </button>
+          </div>
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 group">
+            <div class="video-poster absolute inset-0 z-10 cursor-pointer flex items-center justify-center bg-black"
+                 onclick="activateInlineVideo(this, '${ytId}')">
+              <img src="https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${ytId}/hqdefault.jpg';"
+                   alt="${title}"
+                   class="poster-zoom w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+              <div class="relative z-20 flex flex-col items-center gap-3">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F4F4F0]/95 text-[#0B0B0C] flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#E5FF00] transition-all duration-300">
+                  <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 font-mono-code text-[11px] tracking-[0.18em] uppercase text-white">
+                  PLAY ${category.toUpperCase()}
+                </span>
+              </div>
+            </div>
+            <div class="iframe-slot w-full h-full"></div>
+          </div>
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F4F4F0]">${title}</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-white/55">Category: <span class="text-white/90 font-medium">${category}</span> · 안은기</p>
+            </div>
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono-code text-white/50 hover:text-[#E5FF00] transition-colors">
+              <span>YouTube 원본 링크</span><span>↗</span>
+            </a>
+          </div>
+        `;
+        worksContainer.appendChild(article);
+        addWorkForm.reset();
+        studioModal.classList.add('hidden');
+        studioModal.classList.remove('flex');
+        article.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        // Treat as Poster / Logo Image URL
+        const graphicGrid = document.getElementById('graphicGrid');
+        const safeCat = category.replace(/'/g, "\\'");
+        const safeTitle = title.replace(/'/g, "\\'");
+        const safeUrl = url.replace(/'/g, "\\'");
+        const card = document.createElement('article');
+        card.setAttribute('onclick', `openPosterLightbox('${safeUrl}', '${safeCat}', '${safeTitle}')`);
+        card.className = 'work-card cursor-pointer rounded-2xl overflow-hidden flex flex-col group';
+        card.innerHTML = `
+          <div class="relative w-full bg-[#09090B] overflow-hidden border-b border-white/10">
+            <img src="${url}" onerror="this.onerror=null;this.src='https://placehold.co/600x848/131316/E5FF00?text=POSTER+%2F+LOGO';" alt="${title}" class="poster-zoom w-full h-auto block object-contain" />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[10px] tracking-widest uppercase text-white/85 group-hover:border-[#E5FF00] group-hover:text-[#E5FF00] transition-colors">
+              ZOOM ↗
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#E5FF00]">${category}</span>
+            <h3 class="text-base font-bold text-[#F4F4F0] mt-1">${title}</h3>
+          </div>
+        `;
+        graphicGrid.prepend(card);
+        addWorkForm.reset();
+        studioModal.classList.add('hidden');
+        studioModal.classList.remove('flex');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // 5. Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
+
+    // 6. Interactive Framer/Lottie-inspired Kinetic Lens Canvas (Hover & Touch Reactive)
+    window.addEventListener('load', () => {
+      const stage = document.getElementById('kineticStage');
+      const canvas = document.getElementById('kineticCanvas');
+      const apertureReadout = document.getElementById('apertureReadout');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let isHovered = false;
+      let pointerX = 0;
+      let pointerY = 0;
+      let currentAngle = 0;
+      let targetSpread = 0.28;
+      let currentSpread = 0.28;
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      stage.addEventListener('mouseenter', () => {
+        isHovered = true;
+        targetSpread = 0.62;
+        apertureReadout.textContent = 'f/1.2';
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        isHovered = false;
+        targetSpread = 0.28;
+        pointerX = 0;
+        pointerY = 0;
+        apertureReadout.textContent = 'f/1.4';
+      });
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+        pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 18;
+      });
+
+      // Touch support for mobile tap/drag
+      stage.addEventListener('touchstart', () => {
+        isHovered = !isHovered;
+        targetSpread = isHovered ? 0.62 : 0.28;
+        apertureReadout.textContent = isHovered ? 'f/1.2' : 'f/1.4';
+      }, { passive: true });
+
+      function drawKineticLens() {
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width / 2 + pointerX * 0.45;
+        const cy = height / 2 + pointerY * 0.45;
+        const baseRadius = Math.min(width, height) * 0.34;
+
+        // Spring interpolation
+        currentSpread += (targetSpread - currentSpread) * 0.08;
+        currentAngle += isHovered ? 0.022 : 0.005;
+
+        // Outer Dashed Dial Ring
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-currentAngle * 0.7);
+        ctx.beginPath();
+        ctx.setLineDash([4, 8]);
+        ctx.arc(0, 0, baseRadius * 1.18, 0, Math.PI * 2);
+        ctx.strokeStyle = isHovered ? 'rgba(229, 255, 0, 0.65)' : 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+
+        // 8-Blade Kinetic Camera Aperture
+        const blades = 8;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(currentAngle);
+
+        for (let i = 0; i < blades; i++) {
+          const theta = (i / blades) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(theta);
+
+          ctx.beginPath();
+          const innerR = baseRadius * currentSpread;
+          const outerR = baseRadius * 0.96;
+          ctx.moveTo(innerR, -10);
+          ctx.lineTo(outerR, -32);
+          ctx.lineTo(outerR, 26);
+          ctx.closePath();
+
+          ctx.fillStyle = isHovered
+            ? 'rgba(229, 255, 0, 0.14)'
+            : 'rgba(244, 244, 240, 0.06)';
+          ctx.strokeStyle = isHovered
+            ? 'rgba(229, 255, 0, 0.85)'
+            : 'rgba(244, 244, 240, 0.38)';
+          ctx.lineWidth = 1.2;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Center Core Glow & Crosshair
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        ctx.arc(0, 0, baseRadius * currentSpread * 0.65, 0, Math.PI * 2);
+        ctx.fillStyle = isHovered ? '#E5FF00' : '#F4F4F0';
+        ctx.fill();
+
+        // Center Micro Dot
+        ctx.beginPath();
+        ctx.arc(0, 0, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#0B0B0C';
+        ctx.fill();
+        ctx.restore();
+
+        requestAnimationFrame(drawKineticLens);
+      }
+
+      drawKineticLens();
+    });
+  </script>
+</body>
+</html>
